@@ -20454,6 +20454,43 @@
   },
   {
     "site": "reddit",
+    "name": "draft-comment",
+    "description": "Draft a comment on a Reddit post without submitting it",
+    "access": "write",
+    "example": "webcmd reddit draft-comment <post-id-or-url> <text> --window foreground",
+    "domain": "reddit.com",
+    "strategy": "ui",
+    "browser": true,
+    "args": [
+      {
+        "name": "post-id",
+        "type": "string",
+        "required": true,
+        "positional": true,
+        "help": "Post ID (e.g. 1abc123), t3 fullname, or Reddit post URL"
+      },
+      {
+        "name": "text",
+        "type": "string",
+        "required": true,
+        "positional": true,
+        "help": "Comment text to leave in the composer"
+      }
+    ],
+    "columns": [
+      "status",
+      "message",
+      "url"
+    ],
+    "type": "js",
+    "modulePath": "plugins/reddit/draft-comment.js",
+    "sourceFile": "plugins/reddit/draft-comment.js",
+    "navigateBefore": false,
+    "siteSession": "persistent",
+    "freshPage": true
+  },
+  {
+    "site": "reddit",
     "name": "frontpage",
     "description": "Reddit Frontpage / r/all",
     "access": "read",
@@ -24503,6 +24540,94 @@
     "type": "js",
     "modulePath": "plugins/suno/auth.js",
     "sourceFile": "plugins/suno/auth.js",
+    "navigateBefore": false,
+    "siteSession": "persistent"
+  },
+  {
+    "site": "swiggy",
+    "name": "login",
+    "description": "Open swiggy login",
+    "access": "write",
+    "domain": "swiggy.in",
+    "strategy": "cookie",
+    "browser": true,
+    "args": [],
+    "columns": [
+      "status",
+      "logged_in",
+      "site",
+      "profile",
+      "action",
+      "verify_command"
+    ],
+    "type": "js",
+    "modulePath": "plugins/swiggy/auth.js",
+    "sourceFile": "plugins/swiggy/auth.js",
+    "navigateBefore": false,
+    "siteSession": "persistent"
+  },
+  {
+    "site": "swiggy",
+    "name": "order",
+    "description": "Search a dish and review final cart prices across Swiggy restaurants",
+    "access": "write",
+    "domain": "swiggy.in",
+    "strategy": "cookie",
+    "browser": true,
+    "args": [
+      {
+        "name": "dish",
+        "type": "str",
+        "required": true,
+        "positional": true,
+        "help": "Dish name to search for"
+      },
+      {
+        "name": "limit",
+        "type": "int",
+        "default": 3,
+        "required": false,
+        "help": "Restaurants to process (1-10)"
+      }
+    ],
+    "columns": [
+      "status",
+      "restaurant",
+      "item",
+      "listedPrice",
+      "beforeDiscount",
+      "couponApplied",
+      "coupon",
+      "finalPrice",
+      "url"
+    ],
+    "tags": [
+      "search",
+      "cart",
+      "coupon"
+    ],
+    "type": "js",
+    "modulePath": "plugins/swiggy/order.js",
+    "sourceFile": "plugins/swiggy/order.js",
+    "navigateBefore": false
+  },
+  {
+    "site": "swiggy",
+    "name": "whoami",
+    "description": "Show the current logged-in swiggy account",
+    "access": "read",
+    "domain": "swiggy.in",
+    "strategy": "cookie",
+    "browser": true,
+    "args": [],
+    "columns": [
+      "logged_in",
+      "site",
+      "profile"
+    ],
+    "type": "js",
+    "modulePath": "plugins/swiggy/auth.js",
+    "sourceFile": "plugins/swiggy/auth.js",
     "navigateBefore": false,
     "siteSession": "persistent"
   },

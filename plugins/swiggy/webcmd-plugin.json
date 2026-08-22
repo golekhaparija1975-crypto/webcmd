@@ -1,0 +1,10 @@
+{
+  "name": "swiggy",
+  "version": "0.1.0",
+  "description": "Search Swiggy restaurants and review discounted cart totals",
+  "webcmd": ">=0.5.3",
+  "author": {
+    "name": "WebCMD Agent",
+    "handle": "agentrhq"
+  }
+}
